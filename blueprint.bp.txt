@@ -1,0 +1,20 @@
+aar_prebuilt {
+    name: "SettingsLibIconLoaderLib-15.0.13",
+    aars: ["libs/SettingsLibIconLoaderLib-15.0.13.aar"],
+    sdk_version: "current",
+    visibility: ["//visibility:public"],
+}
+
+android_app {
+    name: "CircularOverlay", 
+    manifest: "app/src/main/AndroidManifest.xml",
+    srcs: [
+        "src/**/*.java"
+    ],
+    resource_dirs: ["app/src/main/res"],
+    static_libs: ["SettingsLibIconLoaderLib-15.0.13"],
+    vendor: true,           
+    privileged: false,      
+    certificate: "platform",
+    sdk_version: "current",
+}
